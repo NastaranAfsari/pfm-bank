@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import threading
 import time
@@ -35,7 +36,7 @@ st.set_page_config(page_title="مدیریت مالی شخصی", page_icon="💰"
 
 RTL_CSS = """
 <style>
-html, body, [class*="css"], .stMarkdown, .stText, p, h1, h2, h3, label {
+html, body, [class*="css"], .stMarkdown, .stText, p, h1, h2, h3, label, li {
     direction: rtl;
     text-align: right;
 }
@@ -132,6 +133,13 @@ def customer_title(cid, customers):
     return f"{cid} — {sex}، {r['age_at_1998_12_31']} ساله"
 
 
+def slash_dates(text):
+    # inside persian text "1998-12-31" is shown as "31-12-1998" by the browser,
+    # with slashes the date keeps its order: 1998/12/31
+    return re.sub(r"\b(\d{4})-(\d{2})(?:-(\d{2}))?\b",
+                  lambda m: "/".join(g for g in m.groups() if g), str(text))
+
+
 def to_jalali(iso_time):
     if not iso_time:
         return "—"
@@ -195,7 +203,7 @@ if page in PAGE_SCOPE:
 
 if page == "داشبورد":
     st.title("داشبورد جریان نقد")
-    st.caption(f"بازه داده: {mine['date'].min()} تا {mine['date'].max()} · مبالغ به کرون چک")
+    st.caption(slash_dates(f"بازه داده: {mine['date'].min()} تا {mine['date'].max()} · مبالغ به کرون چک"))
 
     inflow = mine.loc[mine["direction"] == "credit", "amount"].sum()
     outflow = mine.loc[mine["direction"] == "debit", "amount"].sum()
@@ -222,7 +230,7 @@ if page == "داشبورد":
     st.plotly_chart(px.pie(by_cat, names="دسته", values="کرون", hole=0.45), width="stretch")
 
     for msg in analytics.insights(df, customer_id):
-        st.info(msg)
+        st.info(slash_dates(msg))
 
 elif page == "تراکنش‌ها":
     st.title("تراکنش‌ها")
@@ -419,7 +427,7 @@ elif page == "درباره داده":
     st.markdown(
         f"- تعداد مشتریان نمایشی: {df['customer_id'].nunique()}\n"
         f"- تعداد تراکنش‌ها: {len(df):,}\n"
-        f"- بازه زمانی: {df['date'].min()} تا {df['date'].max()}\n"
+        f"- بازه زمانی: {slash_dates(df['date'].min())} تا {slash_dates(df['date'].max())}\n"
         "- واحد پول: کرون چک (CZK)\n"
         "- دسته‌بندی: هدف ثبت‌شده عملیات در بانک"
     )
