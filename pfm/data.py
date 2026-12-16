@@ -1,4 +1,4 @@
-# shared loading helpers - csv files from person 1 start with a BOM, so always use utf-8-sig
+# csv files are saved with a BOM, so always read them with utf-8-sig
 from pathlib import Path
 
 import pandas as pd
