@@ -8,6 +8,7 @@ venv/
 # secrets - never commit
 .env
 .streamlit/secrets.toml
+.streamlit/dev_secret.key
 
 # runtime files created by the app
 data/users.json
