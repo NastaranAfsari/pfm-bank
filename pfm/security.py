@@ -52,7 +52,7 @@ def verify_password(password, hashed):
 
 # ---------- field encryption (Fernet = AES-128-CBC + HMAC-SHA256) ----------
 
-def _load_key():
+def load_key():
     key = os.environ.get("PFM_SECRET_KEY")
     if key:
         return key.encode("ascii")
@@ -66,14 +66,14 @@ def _load_key():
 def encrypt_field(text):
     if text is None:
         return None
-    return Fernet(_load_key()).encrypt(str(text).encode("utf-8")).decode("ascii")
+    return Fernet(load_key()).encrypt(str(text).encode("utf-8")).decode("ascii")
 
 
 def decrypt_field(token):
     if token is None:
         return None
     try:
-        return Fernet(_load_key()).decrypt(token.encode("ascii")).decode("utf-8")
+        return Fernet(load_key()).decrypt(token.encode("ascii")).decode("utf-8")
     except InvalidToken:
         raise ValueError("encrypted value is corrupted or the key is wrong") from None
 
