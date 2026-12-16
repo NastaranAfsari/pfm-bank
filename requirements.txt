@@ -1,0 +1,14 @@
+streamlit>=1.50
+pandas>=2.2
+numpy>=1.26
+plotly>=5.20
+scikit-learn==1.8.0
+statsmodels>=0.14
+scipy>=1.12
+joblib>=1.5
+bcrypt>=4.1
+cryptography>=42.0
+pyotp>=2.9
+qrcode[pil]>=7.4
+jdatetime>=5.0
+pytest>=8.0

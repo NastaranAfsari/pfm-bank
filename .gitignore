@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# secrets - never commit
+.env
+.streamlit/secrets.toml
+
+# runtime files created by the app
+data/users.json
+data/consent_ledger.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# raw Berka source files (~68MB) - rebuild with scripts/build_data.py, see README
+source/*.asc
