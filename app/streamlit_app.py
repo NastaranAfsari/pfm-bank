@@ -1,6 +1,11 @@
+import os
 import sys
+import threading
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import jdatetime
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -9,9 +14,22 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pfm import analytics, anomaly, budget_optimizer, forecast, health_score  # noqa: E402
+# on Streamlit Cloud the keys come from the app's Secrets settings
+try:
+    for _name in ("PFM_SECRET_KEY", "PFM_DEMO_PASSWORD"):
+        if _name in st.secrets and _name not in os.environ:
+            os.environ[_name] = st.secrets[_name]
+except FileNotFoundError:
+    pass  # no secrets.toml locally
+
+import auth_ui  # noqa: E402
+from pfm import analytics, anomaly, budget_optimizer, forecast, health_score, offers  # noqa: E402
+from pfm import ledger as consent  # noqa: E402
 from pfm.categories import label  # noqa: E402
 from pfm.data import load_customers, load_predictions, load_transactions  # noqa: E402
+from pfm.security import LoginGuard  # noqa: E402
+from pfm.users import DEFAULT_PATH as USERS_PATH  # noqa: E402
+from pfm.users import UserStore  # noqa: E402
 
 st.set_page_config(page_title="مدیریت مالی شخصی", page_icon="💰", layout="wide")
 
@@ -23,6 +41,7 @@ html, body, [class*="css"], .stMarkdown, .stText, p, h1, h2, h3, label {
 }
 [data-testid="stSidebar"] { direction: rtl; }
 [data-testid="stMetricValue"] { direction: rtl; text-align: right; font-size: 1.5rem; }
+[data-testid="stTextInput"] input { direction: ltr; text-align: left; }
 </style>
 """
 st.markdown(RTL_CSS, unsafe_allow_html=True)
@@ -36,9 +55,64 @@ INPUT_FIELDS = {
 }
 
 
+SESSION_TIMEOUT = 15 * 60  # seconds without activity
+IRAN_TZ = timezone(timedelta(hours=3, minutes=30))
+DEMO_USER = "demo"
+DEMO_PASSWORD = os.environ.get("PFM_DEMO_PASSWORD", "Demo1404")
+DEMO_CUSTOMER = "BK_C3745"
+
+PAGE_SCOPE = {
+    "داشبورد": "analytics",
+    "تراکنش‌ها": "analytics",
+    "نیازمند بررسی": "analytics",
+    "سلامت مالی": "analytics",
+    "بودجه و هدف": "forecast",
+    "پیش‌بینی": "forecast",
+    "پیشنهادها": "offers",
+}
+PAGES = ["داشبورد", "تراکنش‌ها", "اطلاعات تکمیلی", "بودجه و هدف", "پیش‌بینی",
+         "نیازمند بررسی", "سلامت مالی", "پیشنهادها", "مدیریت رضایت", "امنیت حساب", "درباره داده"]
+
+
 @st.cache_data
 def get_data():
     return load_transactions(), load_customers(), load_predictions()
+
+
+@st.cache_resource
+def ledger_lock():
+    return threading.Lock()
+
+
+def open_ledger():
+    # read from disk on every use, so "verify" checks the real file
+    return consent.ConsentLedger(consent.DEFAULT_PATH)
+
+
+@st.cache_resource
+def get_store():
+    store = UserStore(USERS_PATH)
+    if not store.exists(DEMO_USER):
+        store.create(DEMO_USER, DEMO_PASSWORD, DEMO_CUSTOMER, demo=True)
+        store.save_inputs(DEMO_USER, {
+            "verified_monthly_income_minor": 2_200_000,
+            "goal_amount_minor": 3_000_000,
+            "goal_months": 12,
+            "total_emergency_fund_minor": 4_000_000,
+        })
+    # the demo account starts with two consents, so its pages are ready to see
+    with ledger_lock():
+        ledger = open_ledger()
+        if not ledger.history(DEMO_CUSTOMER):
+            ledger.add(DEMO_CUSTOMER, "grant", "analytics")
+            ledger.add(DEMO_CUSTOMER, "grant", "forecast")
+    return store
+
+
+@st.cache_resource
+def get_guard():
+    # one guard for the whole server, so failed attempts count across sessions
+    return LoginGuard(max_attempts=5, lock_seconds=300)
 
 
 def money(minor):
@@ -58,25 +132,66 @@ def customer_title(cid, customers):
     return f"{cid} — {sex}، {r['age_at_1998_12_31']} ساله"
 
 
-def user_inputs(cid):
-    store = st.session_state.setdefault("inputs", {})
-    return store.setdefault(cid, {k: None for k in INPUT_FIELDS})
+def to_jalali(iso_time):
+    if not iso_time:
+        return "—"
+    t = datetime.fromisoformat(iso_time).astimezone(IRAN_TZ).replace(tzinfo=None)
+    return jdatetime.datetime.fromgregorian(datetime=t).strftime("%Y/%m/%d %H:%M")
+
+
+def logout(notice=None):
+    st.session_state.clear()
+    if notice:
+        st.session_state["notice"] = notice
+
+
+def go_to(page):
+    st.session_state["page"] = page
+
+
+def require(scope):
+    if not consents[scope]:
+        st.warning(f"برای استفاده از این بخش، رضایت «{consent.SCOPES[scope]}» لازم است.")
+        st.button("رفتن به مدیریت رضایت", on_click=go_to, args=("مدیریت رضایت",))
+        st.stop()
 
 
 df, customers, predictions = get_data()
+store = get_store()
+guard = get_guard()
 
-# TODO(step 4): replace this selector with the real login page
-ids = sorted(df["customer_id"].unique())
-customer_id = st.sidebar.selectbox("مشتری (موقت)", ids, format_func=lambda c: customer_title(c, customers))
-page = st.sidebar.radio(
-    "بخش‌ها",
-    ["داشبورد", "تراکنش‌ها", "اطلاعات تکمیلی", "بودجه و هدف", "پیش‌بینی",
-     "نیازمند بررسی", "سلامت مالی", "مدیریت رضایت", "درباره داده"],
-)
+# ---------- login ----------
+
+user = st.session_state.get("user")
+if user is None or not store.exists(user):
+    ids = sorted(df["customer_id"].unique())
+    auth_ui.login_page(store, guard, ids, lambda c: customer_title(c, customers), DEMO_PASSWORD)
+    st.stop()
+
+now = time.time()
+if now - st.session_state.get("last_seen", now) > SESSION_TIMEOUT:
+    logout("به دلیل عدم فعالیت، از حساب خارج شدید. دوباره وارد شوید.")
+    st.rerun()
+st.session_state["last_seen"] = now
+
+if not store.has_2fa(user) and not store.is_demo(user):
+    auth_ui.setup_2fa_page(store, user)
+    st.stop()
+
+customer_id = store.customer_id(user)
+consents = open_ledger().current_consents(customer_id)
+
+st.sidebar.markdown(f"**{user}**  \n{customer_title(customer_id, customers)}")
+st.sidebar.caption(f"آخرین ورود قبلی: {to_jalali(st.session_state.get('previous_login'))}")
+page = st.sidebar.radio("بخش‌ها", PAGES, key="page")
+st.sidebar.button("خروج", on_click=logout)
 
 mine = df[df["customer_id"] == customer_id].copy()
 mine["month"] = mine["date"].str[:7]
-inputs = user_inputs(customer_id)
+inputs = store.get_inputs(user)
+
+if page in PAGE_SCOPE:
+    require(PAGE_SCOPE[page])
 
 if page == "داشبورد":
     st.title("داشبورد جریان نقد")
@@ -128,7 +243,7 @@ elif page == "تراکنش‌ها":
 
 elif page == "اطلاعات تکمیلی":
     st.title("اطلاعات تکمیلی مشتری")
-    st.caption("این اطلاعات در پرونده بانکی وجود ندارد و از خود مشتری گرفته می‌شود. مبالغ به کرون.")
+    st.caption("این اطلاعات در پرونده بانکی وجود ندارد و از خود مشتری گرفته می‌شود. مبالغ به کرون است و اطلاعات به صورت رمزنگاری‌شده ذخیره می‌شود.")
     with st.form("inputs_form"):
         values = {}
         for key, title in INPUT_FIELDS.items():
@@ -146,6 +261,7 @@ elif page == "اطلاعات تکمیلی":
                     inputs[key] = int(val)
                 else:
                     inputs[key] = int(round(val * 100))
+            store.save_inputs(user, inputs)
             st.success("ذخیره شد.")
 
 elif page == "بودجه و هدف":
@@ -213,9 +329,85 @@ elif page == "سلامت مالی":
     if ratio is not None:
         st.metric("نسبت مازاد نقد (خالص به واریزها)", f"{ratio:.1%}")
 
+elif page == "پیشنهادها":
+    st.title("پیشنهاد محصولات بانکی")
+    st.caption("این پیشنهادها بر اساس تراکنش‌های ۱۲ ماه اخیر حساب شما ساخته شده‌اند.")
+    items = offers.suggest(df, customer_id)
+    if not items:
+        st.info("در حال حاضر پیشنهادی برای شما وجود ندارد.")
+    for item in items:
+        with st.container(border=True):
+            st.markdown(f"**{item['product']}**")
+            st.caption(item["reason"])
+
 elif page == "مدیریت رضایت":
     st.title("مدیریت رضایت")
-    st.caption("در مرحله بعد اضافه می‌شود.")
+    st.caption("مشخص کنید داده‌های حساب شما برای چه کارهایی استفاده شود. هر تغییر در دفتر "
+               "زنجیره‌ای رضایت ثبت می‌شود و قابل ویرایش یا حذف نیست.")
+    with st.form("consents"):
+        choice = {scope: st.toggle(title, value=consents[scope]) for scope, title in consent.SCOPES.items()}
+        submitted = st.form_submit_button("ثبت", type="primary")
+    if submitted:
+        changed = [scope for scope in consent.SCOPES if choice[scope] != consents[scope]]
+        if changed:
+            with ledger_lock():
+                ledger = open_ledger()
+                for scope in changed:
+                    ledger.add(customer_id, "grant" if choice[scope] else "revoke", scope)
+            consents.update(choice)
+            st.success(f"{len(changed)} تغییر در دفتر رضایت ثبت شد.")
+        else:
+            st.info("تغییری انجام نشد.")
+
+    ledger = open_ledger()
+    st.subheader("سابقه رضایت‌های شما")
+    history = ledger.history(customer_id)
+    if not history:
+        st.caption("هنوز رضایتی ثبت نشده است.")
+    else:
+        st.dataframe(pd.DataFrame({
+            "زمان": [to_jalali(b["timestamp"]) for b in history],
+            "کاربرد": [consent.SCOPES[b["scope"]] for b in history],
+            "اقدام": ["اعطا" if b["action"] == "grant" else "لغو" for b in history],
+            "شماره بلوک": [b["index"] for b in history],
+            "هش بلوک": [b["hash"][:16] + "…" for b in history],
+        }).iloc[::-1], width="stretch", hide_index=True)
+
+    st.subheader("بررسی صحت دفتر")
+    st.caption("هر بلوک هش بلوک قبلی را در خود دارد؛ اگر رکوردی تغییر کند، زنجیره از همان‌جا نامعتبر می‌شود.")
+    if st.button("بررسی زنجیره"):
+        bad = ledger.find_tampered()
+        if bad is None:
+            st.success(f"زنجیره سالم است؛ {len(ledger.chain)} بلوک بررسی شد.")
+        else:
+            st.error(f"دفتر دستکاری شده است؛ اولین بلوک نامعتبر: {bad}")
+    st.caption(f"هش آخرین بلوک: `{ledger.chain[-1]['hash']}`")
+
+elif page == "امنیت حساب":
+    st.title("امنیت حساب")
+    c1, c2 = st.columns(2)
+    c1.metric("ورود دومرحله‌ای", "فعال" if store.has_2fa(user) else "غیرفعال")
+    c2.metric("آخرین ورود قبلی", to_jalali(st.session_state.get("previous_login")))
+    st.caption(f"پس از {SESSION_TIMEOUT // 60} دقیقه عدم فعالیت، به صورت خودکار از حساب خارج می‌شوید.")
+
+    st.subheader("تغییر رمز عبور")
+    if store.is_demo(user):
+        st.info("تغییر رمز عبور برای حساب نمایشی غیرفعال است.")
+    else:
+        with st.form("change_password", clear_on_submit=True):
+            old = st.text_input("رمز عبور فعلی", type="password")
+            new = st.text_input("رمز عبور جدید", type="password")
+            new2 = st.text_input("تکرار رمز عبور جدید", type="password")
+            submitted = st.form_submit_button("تغییر رمز")
+        if submitted:
+            if new != new2:
+                st.error("تکرار رمز عبور با خود رمز یکسان نیست.")
+            else:
+                try:
+                    store.change_password(user, old, new)
+                    st.success("رمز عبور تغییر کرد.")
+                except ValueError as e:
+                    st.error(str(e))
 
 elif page == "درباره داده":
     st.title("درباره داده")
