@@ -105,17 +105,29 @@ python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().d
 pytest
 ```
 
+خروجی‌های ارزیابی پوشه `reports/` با دستورهای زیر دوباره ساخته می‌شوند:
+
+```bash
+python scripts/train_purpose_classifier.py
+python scripts/run_role2_modules.py
+python scripts/compare_anomaly_methods.py
+```
+
 ## ساختار پروژه
 
 ```
 pfm-bank/
 ├── app/            وب‌اپلیکیشن
+├── config/         قالب ورودی‌های تکمیلی کاربر
 ├── contracts/      قرارداد هوشمند ثبت رضایت (Solidity)
 ├── data/           داده تراکنش‌ها و مشتریان
 ├── models/         مدل‌های آموزش‌دیده
 ├── notebooks/      تحلیل‌ها و ارزیابی مدل‌ها
 ├── pfm/            ماژول‌های اصلی سامانه
 ├── report/         گزارش پروژه
+├── reports/        خروجی‌های ارزیابی مدل‌ها
+├── scripts/        ساخت داده، آموزش و ارزیابی
+├── source/         مستندات و مجوز داده اصلی
 └── tests/          تست‌ها
 ```
 

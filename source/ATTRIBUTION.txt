@@ -1,0 +1,18 @@
+Berka / PKDD 1999 Financial Dataset
+Prepared by Petr Berka and Marta Sochorova for the PKDD'99 Discovery Challenge.
+Original historical source: http://sorry.vse.cz/~berka/challenge/pkdd1999/berka.htm
+Downloaded mirror: https://github.com/jlacko/berka-dataset
+The mirror is a distribution copy, not claimed to be the original author's website.
+Pinned commit and SHA-256 values are in provenance.json.
+The original dataset description PDF is included unmodified.
+The eight ASC files are included unmodified.
+
+No explicit standard open-data license was located in the original guide or mirror.
+Do not attribute CC BY, CC0, MIT, or unrestricted commercial rights to this dataset.
+This package is prepared for the requested educational research project.
+
+Changes in derived files: select four actual independent single-owner accounts;
+decode documented birth dates/sex; convert money to integer hundredths;
+retain real dates; map documented bank-purpose codes; preserve unknowns;
+calendar aggregation; customer- and time-separated model evaluation.
+No fabricated customers, merchant categories, transaction times or fraud labels.

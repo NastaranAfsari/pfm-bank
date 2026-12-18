@@ -1,0 +1,15 @@
+﻿column,description_fa
+customer_id,شناسه مشتری
+month,ماه میلادی
+credit_total,همه واریزها؛ الزاماً درآمد نیست
+debit_total,همه برداشت‌ها؛ الزاماً مصرف نیست
+net_cashflow,واریز منهای برداشت
+noninterest_credit,واریز به‌جز سود؛ برآورد حقوق واقعی نیست
+pension_credit,واریز با کد مستمری
+labeled_household_debit,برداشت با کد خانوار؛ تفکیک مسکن و قبض معلوم نیست
+labeled_loan_debit,برداشت با کد وام
+labeled_insurance_debit,برداشت با کد بیمه
+unknown_purpose_debit,برداشت بدون کد هدف
+transaction_count,تعداد ثبت در ماه
+currency,CZK
+amount_unit,همه مبالغ یک صدم CZK

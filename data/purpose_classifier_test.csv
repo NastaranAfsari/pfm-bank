@@ -1,0 +1,153 @@
+﻿transaction_id,account_id,date,amount,direction,operation,month_number,day_of_month,category
+BK259141,887,1998-01-05,451400,credit,PREVOD Z UCTU,1,5,pension_income
+BK259213,887,1998-01-14,300900,debit,PREVOD NA UCET,1,14,household_payment
+BK259332,887,1998-01-31,1460,debit,VYBER,1,31,bank_fee
+BK3559656,887,1998-01-31,7790,credit,unknown,1,31,interest_income
+BK259142,887,1998-02-05,451400,credit,PREVOD Z UCTU,2,5,pension_income
+BK259214,887,1998-02-14,300900,debit,PREVOD NA UCET,2,14,household_payment
+BK259333,887,1998-02-28,1460,debit,VYBER,2,28,bank_fee
+BK3559657,887,1998-02-28,7730,credit,unknown,2,28,interest_income
+BK259143,887,1998-03-05,451400,credit,PREVOD Z UCTU,3,5,pension_income
+BK259215,887,1998-03-14,300900,debit,PREVOD NA UCET,3,14,household_payment
+BK259334,887,1998-03-31,1460,debit,VYBER,3,31,bank_fee
+BK3559658,887,1998-03-31,8010,credit,unknown,3,31,interest_income
+BK259144,887,1998-04-05,451400,credit,PREVOD Z UCTU,4,5,pension_income
+BK259216,887,1998-04-14,300900,debit,PREVOD NA UCET,4,14,household_payment
+BK259335,887,1998-04-30,1460,debit,VYBER,4,30,bank_fee
+BK3559659,887,1998-04-30,8140,credit,unknown,4,30,interest_income
+BK259145,887,1998-05-05,451400,credit,PREVOD Z UCTU,5,5,pension_income
+BK259217,887,1998-05-14,300900,debit,PREVOD NA UCET,5,14,household_payment
+BK259336,887,1998-05-31,1460,debit,VYBER,5,31,bank_fee
+BK3559660,887,1998-05-31,8800,credit,unknown,5,31,interest_income
+BK259146,887,1998-06-05,451400,credit,PREVOD Z UCTU,6,5,pension_income
+BK259218,887,1998-06-14,300900,debit,PREVOD NA UCET,6,14,household_payment
+BK259337,887,1998-06-30,1460,debit,VYBER,6,30,bank_fee
+BK3559661,887,1998-06-30,7180,credit,unknown,6,30,interest_income
+BK259147,887,1998-07-05,451400,credit,PREVOD Z UCTU,7,5,pension_income
+BK259219,887,1998-07-14,300900,debit,PREVOD NA UCET,7,14,household_payment
+BK259338,887,1998-07-31,1460,debit,VYBER,7,31,bank_fee
+BK3559662,887,1998-07-31,6550,credit,unknown,7,31,interest_income
+BK259148,887,1998-08-05,451400,credit,PREVOD Z UCTU,8,5,pension_income
+BK259220,887,1998-08-14,300900,debit,PREVOD NA UCET,8,14,household_payment
+BK259339,887,1998-08-31,1460,debit,VYBER,8,31,bank_fee
+BK3559663,887,1998-08-31,7030,credit,unknown,8,31,interest_income
+BK259149,887,1998-09-05,451400,credit,PREVOD Z UCTU,9,5,pension_income
+BK259221,887,1998-09-14,300900,debit,PREVOD NA UCET,9,14,household_payment
+BK259340,887,1998-09-30,1460,debit,VYBER,9,30,bank_fee
+BK3559664,887,1998-09-30,7010,credit,unknown,9,30,interest_income
+BK259150,887,1998-10-05,451400,credit,PREVOD Z UCTU,10,5,pension_income
+BK259222,887,1998-10-14,300900,debit,PREVOD NA UCET,10,14,household_payment
+BK259341,887,1998-10-31,1460,debit,VYBER,10,31,bank_fee
+BK3559665,887,1998-10-31,6950,credit,unknown,10,31,interest_income
+BK259151,887,1998-11-05,451400,credit,PREVOD Z UCTU,11,5,pension_income
+BK259223,887,1998-11-14,300900,debit,PREVOD NA UCET,11,14,household_payment
+BK259342,887,1998-11-30,1460,debit,VYBER,11,30,bank_fee
+BK3559666,887,1998-11-30,7330,credit,unknown,11,30,interest_income
+BK259152,887,1998-12-05,451400,credit,PREVOD Z UCTU,12,5,pension_income
+BK259224,887,1998-12-14,300900,debit,PREVOD NA UCET,12,14,household_payment
+BK3559667,887,1998-12-31,6820,credit,unknown,12,31,interest_income
+BK908962,3096,1998-01-11,800,debit,PREVOD NA UCET,1,11,insurance_payment
+BK908818,3096,1998-01-12,644600,debit,PREVOD NA UCET,1,12,household_payment
+BK909179,3096,1998-01-31,1460,debit,VYBER,1,31,bank_fee
+BK3632799,3096,1998-01-31,11280,credit,unknown,1,31,interest_income
+BK908963,3096,1998-02-11,800,debit,PREVOD NA UCET,2,11,insurance_payment
+BK908819,3096,1998-02-12,644600,debit,PREVOD NA UCET,2,12,household_payment
+BK909180,3096,1998-02-28,1460,debit,VYBER,2,28,bank_fee
+BK3632800,3096,1998-02-28,14100,credit,unknown,2,28,interest_income
+BK908964,3096,1998-03-11,800,debit,PREVOD NA UCET,3,11,insurance_payment
+BK908820,3096,1998-03-12,644600,debit,PREVOD NA UCET,3,12,household_payment
+BK909181,3096,1998-03-31,1460,debit,VYBER,3,31,bank_fee
+BK3632801,3096,1998-03-31,13550,credit,unknown,3,31,interest_income
+BK908965,3096,1998-04-11,800,debit,PREVOD NA UCET,4,11,insurance_payment
+BK908821,3096,1998-04-12,644600,debit,PREVOD NA UCET,4,12,household_payment
+BK909182,3096,1998-04-30,1460,debit,VYBER,4,30,bank_fee
+BK3632802,3096,1998-04-30,12610,credit,unknown,4,30,interest_income
+BK908966,3096,1998-05-11,800,debit,PREVOD NA UCET,5,11,insurance_payment
+BK908822,3096,1998-05-12,644600,debit,PREVOD NA UCET,5,12,household_payment
+BK909183,3096,1998-05-31,1460,debit,VYBER,5,31,bank_fee
+BK3632803,3096,1998-05-31,17180,credit,unknown,5,31,interest_income
+BK908967,3096,1998-06-11,800,debit,PREVOD NA UCET,6,11,insurance_payment
+BK908823,3096,1998-06-12,644600,debit,PREVOD NA UCET,6,12,household_payment
+BK909184,3096,1998-06-30,1460,debit,VYBER,6,30,bank_fee
+BK3632804,3096,1998-06-30,17290,credit,unknown,6,30,interest_income
+BK908968,3096,1998-07-11,800,debit,PREVOD NA UCET,7,11,insurance_payment
+BK908824,3096,1998-07-12,644600,debit,PREVOD NA UCET,7,12,household_payment
+BK909185,3096,1998-07-31,1460,debit,VYBER,7,31,bank_fee
+BK3632805,3096,1998-07-31,13390,credit,unknown,7,31,interest_income
+BK908969,3096,1998-08-11,800,debit,PREVOD NA UCET,8,11,insurance_payment
+BK908825,3096,1998-08-12,644600,debit,PREVOD NA UCET,8,12,household_payment
+BK909186,3096,1998-08-31,1460,debit,VYBER,8,31,bank_fee
+BK3632806,3096,1998-08-31,16490,credit,unknown,8,31,interest_income
+BK908970,3096,1998-09-11,800,debit,PREVOD NA UCET,9,11,insurance_payment
+BK908826,3096,1998-09-12,644600,debit,PREVOD NA UCET,9,12,household_payment
+BK909187,3096,1998-09-30,1460,debit,VYBER,9,30,bank_fee
+BK3632807,3096,1998-09-30,12920,credit,unknown,9,30,interest_income
+BK908971,3096,1998-10-11,800,debit,PREVOD NA UCET,10,11,insurance_payment
+BK908827,3096,1998-10-12,644600,debit,PREVOD NA UCET,10,12,household_payment
+BK909188,3096,1998-10-31,1460,debit,VYBER,10,31,bank_fee
+BK3632808,3096,1998-10-31,11720,credit,unknown,10,31,interest_income
+BK908972,3096,1998-11-11,800,debit,PREVOD NA UCET,11,11,insurance_payment
+BK908828,3096,1998-11-12,644600,debit,PREVOD NA UCET,11,12,household_payment
+BK909189,3096,1998-11-30,1460,debit,VYBER,11,30,bank_fee
+BK3632809,3096,1998-11-30,16230,credit,unknown,11,30,interest_income
+BK908973,3096,1998-12-11,800,debit,PREVOD NA UCET,12,11,insurance_payment
+BK908829,3096,1998-12-12,644600,debit,PREVOD NA UCET,12,12,household_payment
+BK3632810,3096,1998-12-31,15910,credit,unknown,12,31,interest_income
+BK1298787,4434,1998-01-14,449500,debit,PREVOD NA UCET,1,14,household_payment
+BK1298941,4434,1998-01-31,1460,debit,VYBER,1,31,bank_fee
+BK3664719,4434,1998-01-31,14060,credit,unknown,1,31,interest_income
+BK1298788,4434,1998-02-14,449500,debit,PREVOD NA UCET,2,14,household_payment
+BK1298942,4434,1998-02-28,1460,debit,VYBER,2,28,bank_fee
+BK3664720,4434,1998-02-28,32560,credit,unknown,2,28,interest_income
+BK1298789,4434,1998-03-14,449500,debit,PREVOD NA UCET,3,14,household_payment
+BK1298943,4434,1998-03-31,1460,debit,VYBER,3,31,bank_fee
+BK3664721,4434,1998-03-31,36710,credit,unknown,3,31,interest_income
+BK1298790,4434,1998-04-14,449500,debit,PREVOD NA UCET,4,14,household_payment
+BK1298944,4434,1998-04-30,1460,debit,VYBER,4,30,bank_fee
+BK3664722,4434,1998-04-30,30590,credit,unknown,4,30,interest_income
+BK1298791,4434,1998-05-14,449500,debit,PREVOD NA UCET,5,14,household_payment
+BK1298945,4434,1998-05-31,1460,debit,VYBER,5,31,bank_fee
+BK3664723,4434,1998-05-31,30580,credit,unknown,5,31,interest_income
+BK1298792,4434,1998-06-14,449500,debit,PREVOD NA UCET,6,14,household_payment
+BK1298946,4434,1998-06-30,1460,debit,VYBER,6,30,bank_fee
+BK3664724,4434,1998-06-30,21500,credit,unknown,6,30,interest_income
+BK1298793,4434,1998-07-14,449500,debit,PREVOD NA UCET,7,14,household_payment
+BK1298947,4434,1998-07-31,1460,debit,VYBER,7,31,bank_fee
+BK3664725,4434,1998-07-31,30400,credit,unknown,7,31,interest_income
+BK1298794,4434,1998-08-14,449500,debit,PREVOD NA UCET,8,14,household_payment
+BK1298948,4434,1998-08-31,1460,debit,VYBER,8,31,bank_fee
+BK3664726,4434,1998-08-31,29930,credit,unknown,8,31,interest_income
+BK1298795,4434,1998-09-14,449500,debit,PREVOD NA UCET,9,14,household_payment
+BK1298949,4434,1998-09-30,1460,debit,VYBER,9,30,bank_fee
+BK3664727,4434,1998-09-30,20810,credit,unknown,9,30,interest_income
+BK1298796,4434,1998-10-14,449500,debit,PREVOD NA UCET,10,14,household_payment
+BK1298950,4434,1998-10-31,1460,debit,VYBER,10,31,bank_fee
+BK3664728,4434,1998-10-31,30830,credit,unknown,10,31,interest_income
+BK1298797,4434,1998-11-14,449500,debit,PREVOD NA UCET,11,14,household_payment
+BK1298951,4434,1998-11-30,1460,debit,VYBER,11,30,bank_fee
+BK3664729,4434,1998-11-30,39840,credit,unknown,11,30,interest_income
+BK1298798,4434,1998-12-14,449500,debit,PREVOD NA UCET,12,14,household_payment
+BK3664730,4434,1998-12-31,30760,credit,unknown,12,31,interest_income
+BK1853141,6273,1998-01-31,1460,debit,VYBER,1,31,bank_fee
+BK3675395,6273,1998-01-31,31240,credit,unknown,1,31,interest_income
+BK1853142,6273,1998-02-28,1460,debit,VYBER,2,28,bank_fee
+BK3675396,6273,1998-02-28,42060,credit,unknown,2,28,interest_income
+BK1853143,6273,1998-03-31,1460,debit,VYBER,3,31,bank_fee
+BK3675397,6273,1998-03-31,28230,credit,unknown,3,31,interest_income
+BK1853144,6273,1998-04-30,1460,debit,VYBER,4,30,bank_fee
+BK3675398,6273,1998-04-30,25860,credit,unknown,4,30,interest_income
+BK1853145,6273,1998-05-31,1460,debit,VYBER,5,31,bank_fee
+BK3675399,6273,1998-05-31,28010,credit,unknown,5,31,interest_income
+BK1853146,6273,1998-06-30,1460,debit,VYBER,6,30,bank_fee
+BK3675400,6273,1998-06-30,39630,credit,unknown,6,30,interest_income
+BK1853147,6273,1998-07-31,1460,debit,VYBER,7,31,bank_fee
+BK3675401,6273,1998-07-31,33600,credit,unknown,7,31,interest_income
+BK1853148,6273,1998-08-31,1460,debit,VYBER,8,31,bank_fee
+BK3675402,6273,1998-08-31,30240,credit,unknown,8,31,interest_income
+BK1853149,6273,1998-09-30,1460,debit,VYBER,9,30,bank_fee
+BK3675403,6273,1998-09-30,27950,credit,unknown,9,30,interest_income
+BK1853150,6273,1998-10-31,1460,debit,VYBER,10,31,bank_fee
+BK3675404,6273,1998-10-31,34270,credit,unknown,10,31,interest_income
+BK1853151,6273,1998-11-30,1460,debit,VYBER,11,30,bank_fee
+BK3675405,6273,1998-11-30,34330,credit,unknown,11,30,interest_income
+BK3675406,6273,1998-12-31,23240,credit,unknown,12,31,interest_income

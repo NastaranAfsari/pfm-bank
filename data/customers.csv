@@ -1,0 +1,5 @@
+﻿customer_id,source_client_id,account_id,birth_date,sex,age_at_1998_12_31,residence_district_id,residence_district,region,account_open_date,history_start,history_end,history_transactions,occupation,household_size,verified_monthly_income,currency
+BK_C1068,1068,887,1926-10-20,F,72,13,Rakovnik,central Bohemia,1993-05-05,1993-05-05,1998-12-31,304,,,,CZK
+BK_C7576,7576,6273,1962-07-10,M,36,38,Louny,north Bohemia,1993-07-21,1993-07-21,1998-12-31,398,,,,CZK
+BK_C3745,3745,3096,1971-01-19,F,27,2,Benesov,central Bohemia,1993-06-29,1993-06-29,1998-12-31,562,,,,CZK
+BK_C5347,5347,4434,1949-03-31,M,49,41,Usti nad Labem,north Bohemia,1994-12-09,1994-12-09,1998-12-31,357,,,,CZK

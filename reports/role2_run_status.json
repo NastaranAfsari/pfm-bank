@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "customer_count": 4,
+  "transaction_count": 1336,
+  "train_months_per_customer": 45,
+  "holdout_months_per_customer": 3,
+  "unit": "0.01 CZK per integer",
+  "forecast_selection": "rolling-origin within training only",
+  "test_information_used_in_fit": false,
+  "test_information_used_in_model_selection": false,
+  "anomaly_ground_truth_available": false,
+  "health_complete_without_user_inputs": false,
+  "sources_of_demo_income_or_goal": "explicitly hypothetical; not present in bank data",
+  "selected_method_MAE_net_CZK": 12922.77
+}

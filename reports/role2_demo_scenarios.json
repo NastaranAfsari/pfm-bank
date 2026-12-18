@@ -1,0 +1,48 @@
+{
+  "warning": "The following user-entered values are hypothetical DEMO inputs, not bank observations.",
+  "customer_id": "BK_C3745",
+  "inputs_minor_CZK": {
+    "goal_amount_minor": 3000000,
+    "goal_months": 6,
+    "verified_monthly_income_minor": 2500000,
+    "total_emergency_fund_minor": 5000000
+  },
+  "budget": {
+    "status": "ok",
+    "feasible": true,
+    "budget": {
+      "household_payment": 644600,
+      "insurance_payment": 800,
+      "bank_fee": 1460,
+      "unknown": 1353140,
+      "spending_cap": 2000000
+    },
+    "monthly_saving": 500000,
+    "income_basis": "user_verified",
+    "available_monthly_income_estimate": 2500000,
+    "known_commitments": {
+      "household_payment": 644600,
+      "insurance_payment": 800
+    },
+    "required_months_at_current_capacity": 2,
+    "reason": "هدف با تعهدات بانکی شناخته‌شده سازگار است؛ هزینه‌های ضروری خارج از این داده نامعلوم‌اند."
+  },
+  "health": {
+    "status": "ok",
+    "score": 53,
+    "missing": [],
+    "components": {
+      "monthly_surplus": 0.07461133333333339,
+      "emergency_buffer": 0.7204180153492262,
+      "observed_loan_burden": 1.0
+    },
+    "weights": {
+      "monthly_surplus": 0.4,
+      "emergency_buffer": 0.35,
+      "observed_loan_burden": 0.25
+    },
+    "observed_monthly_debit_minor": 2313472,
+    "observed_monthly_loan_minor": 0,
+    "disclaimer": "امتیاز آموزشی است و فقط رفتار مشاهده‌شده در این بانک را پوشش می‌دهد؛ اعتبارسنجی نیست."
+  }
+}

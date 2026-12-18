@@ -1,0 +1,66 @@
+[
+  {
+    "customer_id": "BK_C1068",
+    "status": "needs_inputs",
+    "score": null,
+    "missing": [
+      "verified_monthly_income_minor",
+      "total_emergency_fund_minor"
+    ],
+    "components": {},
+    "weights": {
+      "monthly_surplus": 0.4,
+      "emergency_buffer": 0.35,
+      "observed_loan_burden": 0.25
+    },
+    "disclaimer": "امتیاز آموزشی است و فقط رفتار مشاهده‌شده در این بانک را پوشش می‌دهد؛ اعتبارسنجی نیست."
+  },
+  {
+    "customer_id": "BK_C3745",
+    "status": "needs_inputs",
+    "score": null,
+    "missing": [
+      "verified_monthly_income_minor",
+      "total_emergency_fund_minor"
+    ],
+    "components": {},
+    "weights": {
+      "monthly_surplus": 0.4,
+      "emergency_buffer": 0.35,
+      "observed_loan_burden": 0.25
+    },
+    "disclaimer": "امتیاز آموزشی است و فقط رفتار مشاهده‌شده در این بانک را پوشش می‌دهد؛ اعتبارسنجی نیست."
+  },
+  {
+    "customer_id": "BK_C5347",
+    "status": "needs_inputs",
+    "score": null,
+    "missing": [
+      "verified_monthly_income_minor",
+      "total_emergency_fund_minor"
+    ],
+    "components": {},
+    "weights": {
+      "monthly_surplus": 0.4,
+      "emergency_buffer": 0.35,
+      "observed_loan_burden": 0.25
+    },
+    "disclaimer": "امتیاز آموزشی است و فقط رفتار مشاهده‌شده در این بانک را پوشش می‌دهد؛ اعتبارسنجی نیست."
+  },
+  {
+    "customer_id": "BK_C7576",
+    "status": "needs_inputs",
+    "score": null,
+    "missing": [
+      "verified_monthly_income_minor",
+      "total_emergency_fund_minor"
+    ],
+    "components": {},
+    "weights": {
+      "monthly_surplus": 0.4,
+      "emergency_buffer": 0.35,
+      "observed_loan_burden": 0.25
+    },
+    "disclaimer": "امتیاز آموزشی است و فقط رفتار مشاهده‌شده در این بانک را پوشش می‌دهد؛ اعتبارسنجی نیست."
+  }
+]
