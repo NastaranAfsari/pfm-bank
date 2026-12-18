@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0_FINAL",
+  "unit": "integer hundredths CZK; all UI input budgets must use same unit",
+  "customers": {
+    "BK_C1068": {
+      "verified_monthly_income_minor": null,
+      "goal_amount_minor": null,
+      "goal_months": null,
+      "historical_budget_minor": null,
+      "total_emergency_fund_minor": null
+    },
+    "BK_C7576": {
+      "verified_monthly_income_minor": null,
+      "goal_amount_minor": null,
+      "goal_months": null,
+      "historical_budget_minor": null,
+      "total_emergency_fund_minor": null
+    },
+    "BK_C3745": {
+      "verified_monthly_income_minor": null,
+      "goal_amount_minor": null,
+      "goal_months": null,
+      "historical_budget_minor": null,
+      "total_emergency_fund_minor": null
+    },
+    "BK_C5347": {
+      "verified_monthly_income_minor": null,
+      "goal_amount_minor": null,
+      "goal_months": null,
+      "historical_budget_minor": null,
+      "total_emergency_fund_minor": null
+    }
+  },
+  "note_fa": "این ورودی‌ها باید از فرم کاربر دریافت شوند. null یعنی نامعلوم، نه صفر. هیچ هدف و درآمدی را واقعیت بانکی جعل نکرده‌ایم."
+}

@@ -81,7 +81,9 @@ def test_health_needs_inputs(df, cid):
     assert h["score"] is None
 
 
-def test_health_with_inputs(df, cid):
-    h = health_score.score(df, cid, user_inputs={"verified_monthly_income_minor": 2_000_000,
+def test_health_with_inputs(cid):
+    # the 20-row sample is too short for a score, so use the full data
+    full = load_transactions()
+    h = health_score.score(full, cid, user_inputs={"verified_monthly_income_minor": 2_000_000,
                                                  "total_emergency_fund_minor": 5_000_000})
     assert 0 <= h["score"] <= 100

@@ -1,0 +1,42 @@
+[
+  {
+    "customer_id": "BK_C1068",
+    "status": "needs_user_goal",
+    "feasible": null,
+    "budget": {},
+    "monthly_saving": null,
+    "known_commitments": {},
+    "income_basis": null,
+    "reason": "مبلغ هدف و تعداد ماه‌های رسیدن به هدف را وارد کنید."
+  },
+  {
+    "customer_id": "BK_C3745",
+    "status": "needs_user_goal",
+    "feasible": null,
+    "budget": {},
+    "monthly_saving": null,
+    "known_commitments": {},
+    "income_basis": null,
+    "reason": "مبلغ هدف و تعداد ماه‌های رسیدن به هدف را وارد کنید."
+  },
+  {
+    "customer_id": "BK_C5347",
+    "status": "needs_user_goal",
+    "feasible": null,
+    "budget": {},
+    "monthly_saving": null,
+    "known_commitments": {},
+    "income_basis": null,
+    "reason": "مبلغ هدف و تعداد ماه‌های رسیدن به هدف را وارد کنید."
+  },
+  {
+    "customer_id": "BK_C7576",
+    "status": "needs_user_goal",
+    "feasible": null,
+    "budget": {},
+    "monthly_saving": null,
+    "known_commitments": {},
+    "income_basis": null,
+    "reason": "مبلغ هدف و تعداد ماه‌های رسیدن به هدف را وارد کنید."
+  }
+]

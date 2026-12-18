@@ -280,18 +280,36 @@ elif page == "بودجه و هدف":
     )
     if res["status"] == "needs_user_goal":
         st.warning("برای محاسبه بودجه، مبلغ و مدت هدف را در بخش «اطلاعات تکمیلی» وارد کنید.")
+    elif res["status"] != "ok":
+        st.warning("ورودی بودجه معتبر نیست؛ مبلغ، مدت و درآمد را بررسی کنید.")
     else:
         c1, c2 = st.columns(2)
         c1.metric("پس‌انداز لازم در ماه", money(res["monthly_saving"]))
-        c2.metric("سقف خرج ماهانه", money(res["budget"].get("spending_cap")))
-        if res["feasible"]:
-            st.success("با این درآمد، رسیدن به هدف در این مدت شدنی است.")
+        cap = res["budget"].get("spending_cap")
+        c2.metric("سقف خرج ماهانه", money(max(0, cap) if cap is not None else None))
+        if res.get("income_basis") == "estimated_noninterest_inflow_not_salary":
+            st.caption("مبنای محاسبه، برآورد واریزهای غیرسودی است؛ درآمد قطعی نیست.")
+        if res["feasible"] is True:
+            st.success("هدف با تعهدات مشاهده‌شده سازگار است؛ سایر هزینه‌های ضروری ممکن است در داده ثبت نشده باشند.")
+        elif res["feasible"] is False:
+            st.error(res.get("reason", "هدف در این مدت شدنی نیست."))
+            duration = res.get("required_months_at_current_capacity")
+            if duration is not None:
+                st.info(f"حداقل مدت برآوردی با ظرفیت فعلی: {duration} ماه")
         else:
-            st.error("با درآمد فعلی این هدف در این مدت شدنی نیست؛ مدت را بیشتر کنید.")
+            st.warning(res.get("reason", "اطلاعات برای ارزیابی امکان‌پذیری کافی نیست."))
+        envelopes = {k: v for k, v in res["budget"].items() if k != "spending_cap"}
+        if envelopes:
+            st.dataframe(pd.DataFrame({"هدف عملیات": [label(k) for k in envelopes],
+                                       "سقف یا تعهد (کرون)": [v / 100 for v in envelopes.values()]}), hide_index=True)
 
 elif page == "پیش‌بینی":
     st.title("پیش‌بینی جریان نقد")
+    st.caption("برآورد سه ماه پس از آخرین تاریخچه موجود؛ این صفحه آزمون تاریخی مدل نیست. واریز معادل حقوق قطعی نیست.")
     fc = forecast.forecast_cashflow(df, customer_id)
+    if fc.empty:
+        st.warning("تاریخچه کافی برای پیش‌بینی موجود نیست.")
+        st.stop()
     hist = mine.pivot_table(index="month", columns="direction", values="amount",
                             aggfunc="sum", fill_value=0).reindex(columns=["credit", "debit"], fill_value=0)
     net = (hist["credit"] - hist["debit"]) / 100
@@ -306,15 +324,22 @@ elif page == "پیش‌بینی":
         "ماه": fc["month"],
         "واریز پیش‌بینی‌شده": fc["income_pred"].map(money),
         "برداشت پیش‌بینی‌شده": fc["expense_pred"].map(money),
+        "جریان خالص پیش‌بینی‌شده": (fc["income_pred"] - fc["expense_pred"]).map(money),
+        "کران پایین خالص": fc["lower"].map(money),
+        "کران بالای خالص": fc["upper"].map(money),
+        "روش": fc["method"],
     })
     st.dataframe(table, hide_index=True)
+    st.caption("کران‌ها در صورت وجود از خطاهای آموزش به دست آمده‌اند و بازه اطمینان تضمین‌شده نیستند.")
 
 elif page == "نیازمند بررسی":
     st.title("تراکنش‌های نیازمند بررسی")
     st.caption("تراکنش‌هایی که مبلغشان با الگوی همیشگی حساب فاصله زیادی دارد.")
-    flags = anomaly.detect(df, customer_id)
+    all_results = anomaly.detect(df, customer_id)
+    flags = all_results.loc[all_results["flag"].eq(True)].copy()
+    st.caption("پرچم آماری به معنی تقلب قطعی نیست؛ موارد بدون سابقه کافی نیز ممکن است امتیاز نداشته باشند.")
     if flags.empty:
-        st.success("موردی پیدا نشد.")
+        st.info("در موارد قابل امتیازدهی پرچمی پیدا نشد؛ این نتیجه تضمین نبود ناهنجاری نیست.")
     else:
         flags = flags.merge(mine[["transaction_id", "date", "amount", "category"]], on="transaction_id")
         st.dataframe(pd.DataFrame({
@@ -329,13 +354,20 @@ elif page == "سلامت مالی":
     st.title("سلامت مالی")
     res = health_score.score(df, customer_id, user_inputs=inputs)
     if res["status"] == "needs_inputs":
-        missing = "، ".join(INPUT_FIELDS[k] for k in res["missing"])
-        st.warning(f"برای محاسبه امتیاز کامل این موارد را در «اطلاعات تکمیلی» وارد کنید: {missing}")
+        known = [INPUT_FIELDS[k] for k in res["missing"] if k in INPUT_FIELDS]
+        if known:
+            st.warning("برای محاسبه امتیاز کامل در «اطلاعات تکمیلی» وارد کنید: " + "، ".join(known))
+        else:
+            st.warning("تاریخچه کافی برای محاسبه امتیاز موجود نیست.")
+    elif res["status"] != "ok" or res["score"] is None:
+        st.warning("درآمد باید مثبت و صندوق اضطراری نامنفی باشد؛ امتیاز محاسبه نشد.")
     else:
         st.metric("امتیاز سلامت مالی", f"{res['score']} از ۱۰۰")
-    ratio = res["components"].get("cash_surplus_ratio")
-    if ratio is not None:
-        st.metric("نسبت مازاد نقد (خالص به واریزها)", f"{ratio:.1%}")
+        names = {"monthly_surplus": "ظرفیت مازاد ماهانه", "emergency_buffer": "پوشش صندوق اضطراری",
+                 "observed_loan_burden": "شاخص معکوس فشار قسط"}
+        st.dataframe(pd.DataFrame({"شاخص": [names.get(k, k) for k in res["components"]],
+                                   "امتیاز مؤلفه از ۱۰۰": [round(v * 100, 1) for v in res["components"].values()]}), hide_index=True)
+    st.caption(res.get("disclaimer", "این شاخص آموزشی است و رتبه اعتباری نیست."))
 
 elif page == "پیشنهادها":
     st.title("پیشنهاد محصولات بانکی")

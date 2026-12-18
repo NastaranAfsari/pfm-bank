@@ -1,0 +1,9 @@
+﻿category,label_fa,source_k_symbol
+insurance_payment,پرداخت بیمه,POJISTNE
+bank_fee,کارمزد بانکی,SLUZBY
+interest_income,سود واریزشده,UROK
+overdraft_interest,بهره بابت مانده منفی,SANKC. UROK
+household_payment,پرداخت خانوار بدون تفکیک مصرف,SIPO
+pension_income,مستمری بازنشستگی,DUCHOD
+loan_payment,پرداخت وام,UVER
+unknown,هدف نامشخص؛ فاقد کد منبع,

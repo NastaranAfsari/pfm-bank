@@ -1,0 +1,27 @@
+﻿column,dtype,nullable,description_fa
+transaction_id,string,False,شناسه یکتا BK به‌علاوه trans_id اصلی؛ کلید اتصال پیش‌بینی
+account_id,int64,False,شناسه حساب ناشناس اصلی؛ چهار حساب منتخب مستقل و تک‌مالک‌اند
+date,YYYY-MM-DD,False,تاریخ واقعی ثبت YYYY-MM-DD؛ زمان درون روز در دسترس نیست
+amount,int64,False,عدد صحیح مثبت یک صدم CZK؛ نمایش با تقسیم بر ۱۰۰
+direction,string,False,credit برای PRIJEM؛ debit برای VYDAJ و نوع خروجی VYBER منبع
+operation,string,False,نحوه عملیات اصلی بانک؛ کد صنف یا هدف مصرف نیست
+month_number,int64,False,شماره ماه از تاریخ؛ ویژگی مشتق‌شده ۱ تا ۱۲
+day_of_month,int64,False,روز ماه از تاریخ؛ ویژگی مشتق‌شده
+customer_id,string,False,شناسه محلی BK_C به‌علاوه client_id واقعی ناشناس
+source_transaction_id,int64,False,trans_id اصلی بدون تغییر
+source_type,string,False,نوع ثبت اصلی؛ نگهداری برای ممیزی واریز و برداشت
+source_k_symbol,string,True,کد هدف منبع؛ فقط برچسب و مرجع، نه ویژگی مدل
+balance_after,int64,False,مانده گزارش‌شده اصلی در یک صدم CZK؛ ترتیب دقیق درون روز نامعلوم
+currency,string,False,CZK؛ کرون چک، بدون تبدیل ارزی
+amount_unit,string,False,minor_0.01_CZK؛ همه مبلغ‌ها یک واحد دارند
+category,string,False,هفت هدف اصلی بانک یا unknown؛ دسته فروشگاهی نیست
+category_source,string,False,کد ثبت‌شده بانک یا نبود برچسب در منبع
+is_anomaly,nullable int 0/1,True,همه null؛ حقیقت تقلب و ناهنجاری در منبع نیست
+time,string,True,همه null؛ ساعت اختراع نشده است
+merchant,string,True,همه null؛ پذیرنده فروشگاهی در منبع نیست
+mcc,string,True,همه null؛ کد صنف پذیرنده در منبع نیست
+channel,string,False,cash، transfer، card_withdrawal یا unknown؛ از نحوه عملیات مشتق شده
+description,string,False,متن نمایشی ساخته‌شده از کد عملیات و هدف؛ متن خرید اصلی نیست؛ به مدل ندهید
+description_source,string,False,منشأ صریح متن نمایشی برای جلوگیری از اشتباه و نشت برچسب
+signed_amount,int64,False,مبلغ علامت‌دار؛ واریز مثبت و برداشت منفی در یک صدم کرون
+analysis_window,int64,False,۱ برای بازه مشترک ۱۹۹۵ تا ۱۹۹۸ و صفر برای تاریخچه قبل آن

@@ -1,0 +1,13 @@
+﻿customer_id,month,income_pred,expense_pred,lower,upper,net_cashflow_pred,method,interval_note
+BK_C1068,1998-10,458263,438360,-323222,363028,19903,MA3,training_empirical_not_formal_CI
+BK_C1068,1998-11,458368,457027,-341784,344466,1341,MA3,training_empirical_not_formal_CI
+BK_C1068,1998-12,458347,508582,-393360,292890,-50235,MA3,training_empirical_not_formal_CI
+BK_C3745,1998-10,2077489,2443119,-1464396,733136,-365630,HoltWinters_add12,training_empirical_not_formal_CI
+BK_C3745,1998-11,2076736,2035320,-1057350,1140182,41416,HoltWinters_add12,training_empirical_not_formal_CI
+BK_C3745,1998-12,3113573,2547103,-532296,1665236,566470,HoltWinters_add12,training_empirical_not_formal_CI
+BK_C5347,1998-10,5201657,6939847,-5205628,1729248,-1738190,HoltWinters_add12,training_empirical_not_formal_CI
+BK_C5347,1998-11,3349431,3193040,-3311047,3623829,156391,HoltWinters_add12,training_empirical_not_formal_CI
+BK_C5347,1998-12,5616327,5268892,-3120003,3814873,347435,HoltWinters_add12,training_empirical_not_formal_CI
+BK_C7576,1998-10,2611563,2631460,-2584523,2544729,-19897,MA3,training_empirical_not_formal_CI
+BK_C7576,1998-11,2227318,2551460,-2888768,2240484,-324142,MA3,training_empirical_not_formal_CI
+BK_C7576,1998-12,2959677,2838127,-2443076,2686176,121550,MA3,training_empirical_not_formal_CI
